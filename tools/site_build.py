@@ -175,17 +175,17 @@ out["markets/index.html"] = shell("/markets/", "Markets: Gold, Forex, Crypto and
 # planners/
 plan_g = [g for g in GUIDES if g["slug"] != "how-to-keep-a-trading-journal"]
 out["planners/index.html"] = shell("/planners/", "Budget, Planner & Business Templates | Market Plus",
-  "Google Sheets, Excel and Notion templates for budgets, debt payoff, trading, Airbnb hosting, family admin and Christmas from MarketPulseStudio on Etsy.",
+  "Google Sheets, Excel and Notion templates for budgets, debt payoff, trading, Airbnb hosting, family admin and Christmas from MarketPulseStudio on Patreon.",
   page_head("pg.planners.h", T_EN["pg.planners.h"], "pg.planners.sub", "nav.planners") +
   f'''\n<section class="psec"><div class="wrap"><div class="etsy">
-  <div><span class="kicker" lang="en" translate="no">Etsy · MarketPulseStudio</span><h2 data-i18n="pl.etsy.h">{T_EN["pl.etsy.h"]}</h2>{k("pl.etsy.p", "p")}</div>
-  <a class="btn btn-gold" href="https://marketpulsestudio.etsy.com" target="_blank" rel="noopener" data-i18n="pl.etsy.btn">{T_EN["pl.etsy.btn"]}</a>
+  <div><span class="kicker" lang="en" translate="no">Patreon · Market Plus</span><h2 data-i18n="pl.etsy.h">{T_EN["pl.etsy.h"]}</h2>{k("pl.etsy.p", "p")}</div>
+  <a class="btn btn-gold" href="https://www.patreon.com/c/DmitryZhuk/shop" target="_blank" rel="noopener" data-i18n="pl.etsy.btn">{T_EN["pl.etsy.btn"]}</a>
 </div></div></section>
 <section id="products"><div class="wrap">
   <h2 data-i18n="pl.more.h">{T_EN["pl.more.h"]}</h2>
-  <p class="sub" data-i18n="prod.sub">Tools for trading, personal finance and business. Pay with USDC (crypto) or buy on Etsy.</p>
+  <p class="sub" data-i18n="prod.sub">Tools for trading, personal finance and business. Pay with USDC (crypto) or buy on Patreon.</p>
   <div class="products" id="productList"></div>
-  <p class="note" data-i18n="prod.note">Buttons open the crypto checkout or Etsy. This site does not collect or store any data.</p>
+  <p class="note" data-i18n="prod.note">Buttons open the crypto checkout or Patreon. This site does not collect or store any data.</p>
 </div></section>
 <section class="psec"><div class="wrap"><h2 data-i18n="nav.guides">Guides</h2>{grid(plan_g)}</div></section>''', "planners",
   jsonld={"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Planners — Market Plus", "url": SITE + "/planners/", "publisher": PUB}, crumbs_ld([("Market Plus", "/"), ("Planners", "/planners/")])]})
@@ -193,12 +193,12 @@ out["planners/index.html"] = shell("/planners/", "Budget, Planner & Business Tem
 # about/
 about_tiles = re.search(r'<div class="about">.*?</div>\s*</div>\s*</div>', rd("index.html"), re.S)
 out["about/index.html"] = shell("/about/", "About Market Plus and contact | Market Plus",
-  "About Market Plus: market and world news with context, explainers and planning templates. Contact Market Plus via Etsy Messages.",
+  "About Market Plus: market and world news with context, explainers and planning templates. Contact Market Plus via Patreon.",
   page_head("pg.about.h", T_EN["pg.about.h"], "about.sub", "nav.about").replace('data-i18n="about.sub">', 'data-i18n="about.sub">Market Plus is a markets news project for people who want the signal, not the noise.', 1) +
   f'''\n<section class="psec"><div class="wrap">{about_tiles.group(0) if about_tiles else ""}</div></section>
 <section class="psec"><div class="wrap"><div class="etsy contact">
   <div><h2 data-i18n="ab.contact.h">{T_EN["ab.contact.h"]}</h2>{k("ab.contact.p", "p")}<p class="fpriv" data-i18n="foot.priv">Anonymous, cookie-free visit stats only.</p></div>
-  <a class="btn btn-gold" href="https://marketpulsestudio.etsy.com" target="_blank" rel="noopener"><span data-i18n="ab.contact.btn">{T_EN["ab.contact.btn"]}</span></a>
+  <a class="btn btn-gold" href="https://www.patreon.com/c/DmitryZhuk/shop" target="_blank" rel="noopener"><span data-i18n="ab.contact.btn">{T_EN["ab.contact.btn"]}</span></a>
 </div></div></section>''', "about",
   jsonld={"@context": "https://schema.org", "@graph": [{"@type": "AboutPage", "name": "About — Market Plus", "url": SITE + "/about/", "publisher": PUB}, crumbs_ld([("Market Plus", "/"), ("About", "/about/")])]})
 

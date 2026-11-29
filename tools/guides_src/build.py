@@ -8,7 +8,48 @@ OUT=os.path.join(ROOT,"guides")
 SRC=os.path.dirname(os.path.abspath(__file__))
 DATE="2026-10-25"; DATE_H="October 25, 2026"; DATE_MOD="2026-11-22"
 os.makedirs(OUT, exist_ok=True)
-P=lambda s:"https://www.etsy.com/listing/"+s  # direct MarketPulseStudio listings
+PATREON={
+ 4617717547: "https://www.patreon.com/DmitryZhuk/posts/hyrox-race-prep-176690269",
+ 4617676139: "https://www.patreon.com/DmitryZhuk/posts/str-host-system-176690455",
+ 4617675743: "https://www.patreon.com/DmitryZhuk/posts/str-host-system-176690434",
+ 4613052251: "https://www.patreon.com/DmitryZhuk/posts/debt-snowball-173357853",
+ 4607126260: "https://www.patreon.com/DmitryZhuk/posts/2027-new-year-176690644",
+ 4606791663: "https://www.patreon.com/DmitryZhuk/posts/couples-budget-176690613",
+ 4617703590: "https://www.patreon.com/DmitryZhuk/posts/2027-open-health-176690372",
+ 4607416314: "https://www.patreon.com/DmitryZhuk/posts/kalshi-trading-176690535",
+ 4603971549: "https://www.patreon.com/DmitryZhuk/posts/trading-journal-173290193",
+ 4603995046: "https://www.patreon.com/DmitryZhuk/posts/dividend-tracker-173358402",
+ 4617000139: "https://www.patreon.com/DmitryZhuk/posts/co-parenting-176690322",
+ 4617673160: "https://www.patreon.com/DmitryZhuk/posts/new-baby-leave-176690347",
+ 4617143757: "https://www.patreon.com/DmitryZhuk/posts/us-after-death-176690296",
+ 4603995270: "https://www.patreon.com/DmitryZhuk/posts/2027-goal-life-173353268",
+ 4617123204: "https://www.patreon.com/DmitryZhuk/posts/esthetician-176690562",
+ 4615485293: "https://www.patreon.com/DmitryZhuk/posts/sheet-doctor-for-176690591",
+ 4622334386: "https://www.patreon.com/DmitryZhuk/posts/jade-table-club-176690470",
+ 4622465150: "https://www.patreon.com/DmitryZhuk/posts/jade-table-176690508",
+ 4603973045: "https://www.patreon.com/DmitryZhuk/posts/christmas-budget-173352149",
+ 4607125622: "https://www.patreon.com/DmitryZhuk/posts/holiday-planner-176690073",
+ 4607094884: "https://www.patreon.com/DmitryZhuk/posts/secret-santa-176690209",
+ 4607125058: "https://www.patreon.com/DmitryZhuk/posts/christmas-dinner-176690036",
+ 4607441866: "https://www.patreon.com/DmitryZhuk/posts/christmas-cookie-176690177",
+ 4615643781: "https://www.patreon.com/DmitryZhuk/posts/office-christmas-176690249",
+ 4615480047: "https://www.patreon.com/DmitryZhuk/posts/christmas-party-175105464",
+ 4615478485: "https://www.patreon.com/DmitryZhuk/posts/christmas-family-175104712",
+ 4615378417: "https://www.patreon.com/DmitryZhuk/posts/hogmanay-party-175104641",
+ 4615476511: "https://www.patreon.com/DmitryZhuk/posts/burns-night-tv-175104541",
+ 4607441332: "https://www.patreon.com/DmitryZhuk/posts/thanksgiving-176689972",
+ 4607094290: "https://www.patreon.com/DmitryZhuk/posts/black-friday-176690226",
+ 4613050605: "https://www.patreon.com/DmitryZhuk/posts/scholarship-176690669",
+ 4607442180: "https://www.patreon.com/DmitryZhuk/posts/habit-tracker-176690697",
+ 4606811688: "https://www.patreon.com/DmitryZhuk/posts/simple-monthly-176690729",
+ 4606812096: "https://www.patreon.com/DmitryZhuk/posts/50-30-20-budget-176690752",
+ 4606812404: "https://www.patreon.com/DmitryZhuk/posts/zero-based-176690773",
+ 4606812666: "https://www.patreon.com/DmitryZhuk/posts/sinking-funds-176690793",
+ 4603971747: "https://www.patreon.com/DmitryZhuk/posts/budget-expense-173290094",
+ 4603995830: "https://www.patreon.com/DmitryZhuk/posts/2027-savings-16-173352268",
+ 4603973269: "https://www.patreon.com/DmitryZhuk/posts/debt-snowball-173357853",
+}
+P=lambda s: PATREON.get(str(s), "https://www.patreon.com/c/DmitryZhuk/shop")  # Patreon product posts; Noctis stays off this map
 G=[
  dict(slug="how-to-plan-christmas-budget-2026", src="christmas.html",
   title="How to Plan a Christmas Budget in 2026: Step by Step",
@@ -27,7 +68,7 @@ G=[
   img="savings-challenge-2027.webp",
   cta=("Turn your challenge into a full-year money plan",
        "The 2027 New Year Financial Reset for Google Sheets and Excel adds a net worth tracker, annual money goals and a 2027 budget planner, so your savings challenge sits inside a complete plan.",
-       [("2027 New Year Financial Reset ($8)",P("4607126260"),1)])),
+       [("2027 New Year Financial Reset ($4.99)",P("4607126260"),1)])),
  dict(slug="how-to-set-goals-2027", src="goals.html",
   title="How to Set Goals for 2027 You Actually Keep",
   h1="How to Set Goals for 2027 That You Actually Keep",
@@ -79,7 +120,7 @@ EN_META=dict(glabel="Guides", more="More guides", upd="Updated {d} · {m} min re
     desc="Free step-by-step guides: Christmas budget 2026, 16 savings challenges for 2027, goal setting with OKRs, a beginner budget and trading journals.",
     h1="Guides: budgeting, saving, goals and trading journals", upd=f"Practical, plain-English guides. Updated {DATE_H}.",
     intro="Step-by-step guides to planning your money and your year: a Christmas budget, savings challenges with real totals, a goal system for 2027, a beginner's monthly budget and how to keep a trading journal. Everything here is general education, not financial advice.",
-    outro='Looking for ready-made templates? See all <a href="../#products">products</a> or visit the <a href="https://marketpulsestudio.etsy.com" target="_blank" rel="noopener">Etsy shop</a>. Prefer numbers? Try the <a href="/tools/">free calculators</a>.'))
+    outro='Looking for ready-made templates? See all <a href="../#products">products</a> or visit the <a href="https://www.patreon.com/c/DmitryZhuk/shop" target="_blank" rel="noopener">Patreon shop</a>. Prefer numbers? Try the <a href="/tools/">free calculators</a>.'))
 def fmt_all(lang, o):
     if isinstance(o,str): return FMT(lang,o)
     if isinstance(o,list): return [fmt_all(lang,x) for x in o]
@@ -129,7 +170,7 @@ def foot(lang):
     l=L10N[lang]; up=l["up"]; f=l["foot"]
     return f'''<footer><div class="wrap">
   <p class="disc"><b data-i18n="foot.na">{f[0]}</b> <span data-i18n="foot.disc">{f[1]}</span></p>
-  <div class="flinks" lang="en" translate="no"><a href="https://marketpulsestudio.etsy.com" target="_blank" rel="noopener">Etsy</a><a href="https://github.com/aiskillsdrop/ai-skills-for-business" target="_blank" rel="noopener">GitHub</a></div>
+  <div class="flinks" lang="en" translate="no"><a href="https://www.patreon.com/c/DmitryZhuk/shop" target="_blank" rel="noopener">Patreon</a><a href="https://github.com/aiskillsdrop/ai-skills-for-business" target="_blank" rel="noopener">GitHub</a></div>
   <div class="fcopy">© <span id="yr">2026</span> <span lang="en" translate="no">Market Plus</span>. <span data-i18n="foot.rights">{f[2]}</span> · <a href="./" data-i18n="nav.guides">{l["nav"][2]}</a> · <a href="{up}terms.html" data-i18n="foot.terms">{f[3]}</a></div>
   <div class="fpriv" data-i18n="foot.priv">{f[4]}</div>
 </div></footer>

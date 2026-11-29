@@ -124,7 +124,7 @@ main = f'''<section class="phead thead"><div class="wrap">
 <section class="psec"><div class="wrap"><div class="shead"><div><h2>Guides that go with the tools</h2><p class="sub">The reasoning behind the numbers, in plain English.</p></div><a class="more" href="/guides/">All guides →</a></div>
 <div class="ntiles">{"".join(ntile_guide(g) for g in GUIDES)}</div></div></section>
 <section class="psec"><div class="wrap"><div class="etsy"><div><span class="kicker">Templates</span><h2>Want the full spreadsheet?</h2><p>Each tool has a matching Excel and Google Sheets template in the MarketPulseStudio shop: trackers, dashboards and planners you keep.</p></div>
-<div class="cta"><a class="btn btn-gold" href="https://marketpulsestudio.etsy.com" target="_blank" rel="noopener">Etsy shop</a><a class="btn btn-ghost" href="/shop-crypto.html">Pay with USDC</a></div></div></div></section>'''
+<div class="cta"><a class="btn btn-gold" href="https://www.patreon.com/c/DmitryZhuk/shop" target="_blank" rel="noopener">Patreon shop</a><a class="btn btn-ghost" href="/shop-crypto.html">Pay with USDC</a></div></div></div></section>'''
 ld = {"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Free calculators and planners — Market Plus", "url": SITE + "/tools/", "publisher": PUB,
       "hasPart": [{"@type": "WebApplication", "name": t["h1"], "url": f'{SITE}/tools/{t["slug"]}.html'} for t in TOOLS]}, crumbs([("Market Plus", "/"), ("Tools", "/tools/")])]}
 page("tools/index.html", "Free Finance & Fitness Calculators | Market Plus",
@@ -181,7 +181,7 @@ gi = rd("guides/index.html")
 gi = re.sub(r"<!--mp:gnew-->.*?<!--/mp:gnew-->", "", gi, flags=re.S)
 new = "".join(f'<li><a class="gcard" href="{g["slug"]}.html"><b>{g["h1"]}</b><span>{g["dek"]}</span></a></li>' for g in GUIDES)
 gi = gi.replace('<ul class="glist">', '<ul class="glist"><!--mp:gnew-->' + new + '<!--/mp:gnew-->', 1)
-gi = gi.replace("or visit .</p>", 'or visit the <a href="https://marketpulsestudio.etsy.com" target="_blank" rel="noopener">Etsy shop</a>. Prefer numbers? Try the <a href="/tools/">free calculators</a>.</p>')
+gi = gi.replace("or visit .</p>", 'or visit the <a href="https://www.patreon.com/c/DmitryZhuk/shop" target="_blank" rel="noopener">Patreon shop</a>. Prefer numbers? Try the <a href="/tools/">free calculators</a>.</p>')
 wr("guides/index.html", gi)
 
 # ---------- home page ----------

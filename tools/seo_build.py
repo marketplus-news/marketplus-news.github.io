@@ -13,7 +13,7 @@ TODAY = os.environ.get("SEO_DATE") or subprocess.run(["date", "+%Y-%m-%d"], capt
 OGIMG = SITE + "/assets/og-image.jpg"
 ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Market Plus", "url": SITE + "/",
        "logo": {"@type": "ImageObject", "url": SITE + "/favicon.svg"},
-       "sameAs": ["https://marketpulsestudio.etsy.com", "https://github.com/aiskillsdrop/ai-skills-for-business"]}
+       "sameAs": ["https://www.patreon.com/c/DmitryZhuk/shop", "https://github.com/aiskillsdrop/ai-skills-for-business"]}
 SKIP = re.compile(r"^(tools/(guides_src|site_src|extras_src)/|node_modules/|googlea|404\.html)")
 # pages whose head is not produced by a Python builder: title, description (<=60 / <=155)
 META = {
@@ -22,7 +22,7 @@ META = {
  "terms.html": ("Terms of Use | Market Plus",
    "Terms of use for Market Plus: informational content only, not investment advice, third-party links and digital template purchases."),
  "shop-crypto.html": ("Buy Templates with USDC (Crypto) | Market Plus",
-   "Buy the Hyrox Race-Prep System and STR Host System templates with USDC on Base. Instant download after payment, or buy the same templates on Etsy."),
+   "Buy the Hyrox Race-Prep System and STR Host System templates with USDC on Base. Instant download after payment, or buy the same templates on Patreon."),
 }
 
 def rd(p): return open(os.path.join(ROOT, p), encoding="utf-8").read()
@@ -126,7 +126,7 @@ def page_specific(s, r):
     if r == "index.html":
         s = canon_only(s, r)
         if 'href="/shop-crypto.html" lang="en" translate="no">Buy with USDC' not in s:
-            s = re.sub(r'(    <a class="pbtn" href="https://marketpulsestudio\.etsy\.com")', lambda m: USDC_BTN + m.group(1), s, count=1)
+            s = re.sub(r'(    <a class="pbtn" href="https://www\.patreon\.com/c/DmitryZhuk/shop")', lambda m: USDC_BTN + m.group(1), s, count=1)
         s = set_ld(s, "site", {"@context": "https://schema.org", "@graph": [
             {"@type": "WebSite", "@id": SITE + "/#website", "name": "Market Plus", "url": SITE + "/", "inLanguage": ["en", "ru", "uk", "fr", "de", "zh-Hans"],
              "description": META[r][1], "publisher": {"@id": SITE + "/#org"}}, ORG]})
@@ -146,8 +146,8 @@ def page_specific(s, r):
         items = [p for p in CATALOG if not p.get("free") and p.get("price")]
         lst = []
         for p in items:
-            url = p.get("etsy") or ("https://www.etsy.com/listing/%s" % p["id"]) if p.get("id") or p.get("etsy") else p["url"]
-            img = p.get("img") or "assets/products/%s.webp" % p["id"]
+            url = p.get("url")
+            img = p.get("img") or "assets/og-image.jpg"
             lst.append(product(p["title"], p["desc"], img, p["price"], url, p.get("id")))
         s = set_ld(s, "page", {"@context": "https://schema.org", "@type": "ItemList", "name": "MarketPulseStudio templates", "numberOfItems": len(lst),
                    "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": o} for i, o in enumerate(lst)]})

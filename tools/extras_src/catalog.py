@@ -1,48 +1,45 @@
-# Active MarketPulseStudio Etsy listings shown on the site (source: shop listing snapshot of 21 Nov 2026 in /workspace/etsy).
-# Excluded: listings hidden on 14 Nov, Scholarship Tracker (off-season), Thanksgiving (season ends 26 Nov), Black Friday (ends 30 Nov).
-L = "https://www.etsy.com/listing/"
+# Products shown on the site. Paid templates sell on Patreon; featured items also have a USDC checkout.
+# Image filenames still use the old Etsy listing ids.
+SHOP = "https://www.patreon.com/c/DmitryZhuk/shop"
 CATS = [("featured", "Best sellers"), ("money", "Money & budgeting"), ("trading", "Trading & investing"), ("life", "Family & life admin"),
         ("business", "Small business"), ("hobby", "Mahjong"), ("holiday", "Christmas & holidays"), ("free", "Free")]
 P = [
- # featured: USDC + Etsy (kept as before)
- dict(cat="featured", title="Hyrox Race-Prep System", price="$24.99", img="assets/crypto/hyrox.webp", desc="16-week Hyrox training plan + split calculator from 700k+ real results. Excel & Google Sheets. Pay with USDC, instant download.", ctaText="Buy with USDC", url="https://shieldz.cash/unlock/IHv1_Lk0eVEkufyZogaB", etsy=L+"4617717547"),
- dict(cat="featured", title="STR Host System BASIC", price="$49", img="assets/crypto/str-basic.webp", desc="Short-term rental host trackers: bookings, cleaning, pricing, profit. Pay with USDC, instant download.", ctaText="Buy with USDC", url="https://shieldz.cash/unlock/l-pGBrh81vxVTKfJnw9s", etsy=L+"4617676139"),
- dict(cat="featured", title="STR Host System COMPLETE", price="$119", img="assets/crypto/str-complete.webp", desc="Full Airbnb/VRBO host business system with all tools and templates. Pay with USDC, instant download.", ctaText="Buy with USDC", url="https://shieldz.cash/unlock/XzBTsw1X2X5DqlllbNny", etsy=L+"4617675743"),
+ # featured: USDC checkout + Patreon
+ dict(cat="featured", title="Hyrox Race-Prep System", price="$24.99", img="assets/crypto/hyrox.webp", desc="16-week Hyrox training plan + split calculator from 700k+ real results. Excel & Google Sheets. Pay with USDC, instant download.", ctaText="Buy with USDC", url="https://shieldz.cash/unlock/IHv1_Lk0eVEkufyZogaB", patreon="https://www.patreon.com/DmitryZhuk/posts/hyrox-race-prep-176690269"),
+ dict(cat="featured", title="STR Host System BASIC", price="$49", img="assets/crypto/str-basic.webp", desc="Short-term rental host trackers: bookings, cleaning, pricing, profit. Pay with USDC, instant download.", ctaText="Buy with USDC", url="https://shieldz.cash/unlock/l-pGBrh81vxVTKfJnw9s", patreon="https://www.patreon.com/DmitryZhuk/posts/str-host-system-176690455"),
+ dict(cat="featured", title="STR Host System COMPLETE", price="$119", img="assets/crypto/str-complete.webp", desc="Full Airbnb/VRBO host business system with all tools and templates. Pay with USDC, instant download.", ctaText="Buy with USDC", url="https://shieldz.cash/unlock/XzBTsw1X2X5DqlllbNny", patreon="https://www.patreon.com/DmitryZhuk/posts/str-host-system-176690434"),
  # money
- dict(cat="money", id=4613052251, title="Debt Snowball & Sinking Funds Tracker", price="$7.49", desc="Snowball or avalanche payoff plan, debt-free date calculator and sinking funds in one Google Sheets / Excel file."),
- dict(cat="money", id=4607126260, title="2027 New Year Financial Reset", price="$8", desc="Net worth tracker, annual money goals and a 2027 budget planner. Google Sheets and Excel."),
- dict(cat="money", id=4606791663, title="Couples Budget Spreadsheet", price="$9", desc="Fair-share income split, joint budget for two, shared expenses and savings goals. Sheets and Excel."),
- dict(cat="money", id=4617703590, title="2027 Open Enrollment Health Plan Comparison", price="$14.99", desc="Compare health plans side by side: HSA vs PPO cost calculator and FSA tracker. Excel and Sheets."),
+ dict(cat="money", title="Debt Snowball & Sinking Funds Tracker", price="$7.49", desc="Snowball or avalanche payoff plan, debt-free date calculator and sinking funds in one Google Sheets / Excel file.", url="https://www.patreon.com/DmitryZhuk/posts/debt-snowball-173357853", img="assets/products/4613052251.webp"),
+ dict(cat="money", title="2027 New Year Financial Reset", price="$4.99", desc="Net worth tracker, annual money goals and a 2027 budget planner. Google Sheets and Excel.", url="https://www.patreon.com/DmitryZhuk/posts/2027-new-year-176690644", img="assets/products/4607126260.webp"),
+ dict(cat="money", title="Couples Budget Spreadsheet", price="$4.99", desc="Fair-share income split, joint budget for two, shared expenses and savings goals. Sheets and Excel.", url="https://www.patreon.com/DmitryZhuk/posts/couples-budget-176690613", img="assets/products/4606791663.webp"),
+ dict(cat="money", title="2027 Open Enrollment Health Plan Comparison", price="$5.99", desc="Compare health plans side by side: HSA vs PPO cost calculator and FSA tracker. Excel and Sheets.", url="https://www.patreon.com/DmitryZhuk/posts/2027-open-health-176690372", img="assets/products/4617703590.webp"),
  # trading
- dict(cat="trading", id=4607416314, title="Kalshi & Polymarket Trading Journal", price="$14.99", desc="Prediction-market position log with fees, settlements, real P&L and calibration. Sheets and Excel."),
- dict(cat="trading", id=4603971549, title="Trading Journal Pro", price="$14", desc="Day trading journal for forex, gold, stocks and crypto: P&L dashboard and risk calculator."),
- dict(cat="trading", id=4603995046, title="Dividend Calendar & Portfolio Tracker", price="$13", desc="Monthly dividend calendar, DRIP income and stock portfolio tracker. Google Sheets and Excel."),
+ dict(cat="trading", title="Kalshi & Polymarket Trading Journal", price="$8.99", desc="Prediction-market position log with fees, settlements, real P&L and calibration. Sheets and Excel.", url="https://www.patreon.com/DmitryZhuk/posts/kalshi-trading-176690535", img="assets/products/4607416314.webp"),
+ dict(cat="trading", title="Trading Journal Pro", price="$14", desc="Day trading journal for forex, gold, stocks and crypto: P&L dashboard and risk calculator.", url="https://www.patreon.com/DmitryZhuk/posts/trading-journal-173290193", img="assets/products/4603971549.webp"),
+ dict(cat="trading", title="Dividend Calendar & Portfolio Tracker", price="$13", desc="Monthly dividend calendar, DRIP income and stock portfolio tracker. Google Sheets and Excel.", url="https://www.patreon.com/DmitryZhuk/posts/dividend-tracker-173358402", img="assets/products/4603995046.webp"),
  # life
- dict(cat="life", id=4617000139, title="Co-Parenting Planner", price="$16.99", desc="Custody calendar, holiday custody schedule and child support / shared expense tracker."),
- dict(cat="life", id=4617673160, title="New Baby Paperwork Kit", price="$14.99", desc="Maternity leave letter templates, newborn paperwork checklist and deadline tracker. Word and Sheets."),
- dict(cat="life", id=4617143757, title="What To Do When Someone Dies: US Checklist Kit", price="$14.99", desc="Step-by-step after-death checklist, notification letters and executor tracker. Editable Word and Excel."),
- dict(cat="life", id=4603995270, title="2027 Notion Goal & Life Planner", price="$13", desc="Notion template: yearly vision, quarterly goals dashboard and habit tracker."),
+ dict(cat="life", title="Co-Parenting Planner", price="$5.99", desc="Custody calendar, holiday custody schedule and child support / shared expense tracker.", url="https://www.patreon.com/DmitryZhuk/posts/co-parenting-176690322", img="assets/products/4617000139.webp"),
+ dict(cat="life", title="New Baby Paperwork Kit", price="$5.99", desc="Maternity leave letter templates, newborn paperwork checklist and deadline tracker. Word and Sheets.", url="https://www.patreon.com/DmitryZhuk/posts/new-baby-leave-176690347", img="assets/products/4617673160.webp"),
+ dict(cat="life", title="What To Do When Someone Dies: US Checklist Kit", price="$5.99", desc="Step-by-step after-death checklist, notification letters and executor tracker. Editable Word and Excel.", url="https://www.patreon.com/DmitryZhuk/posts/us-after-death-176690296", img="assets/products/4617143757.webp"),
+ dict(cat="life", title="2027 Notion Goal & Life Planner", price="$13", desc="Notion template: yearly vision, quarterly goals dashboard and habit tracker.", url="https://www.patreon.com/DmitryZhuk/posts/2027-goal-life-173353268", img="assets/products/4603995270.webp"),
  # business
- dict(cat="business", id=4617123204, title="Esthetician Business Tracker", price="$16.99", desc="Booth rent and income tracker, client log, service profit and tax set-aside. Sheets and Excel."),
- dict(cat="business", id=4615485293, title="Sheet Doctor: Formula Backup & Repair", price="$9.99", desc="Google Sheets script that backs up formulas and repairs overwritten cells and #REF! errors."),
+ dict(cat="business", title="Esthetician Business Tracker", price="$5.99", desc="Booth rent and income tracker, client log, service profit and tax set-aside. Sheets and Excel.", url="https://www.patreon.com/DmitryZhuk/posts/esthetician-176690562", img="assets/products/4617123204.webp"),
+ dict(cat="business", title="Sheet Doctor: Formula Backup & Repair", price="$5.99", desc="Google Sheets script that backs up formulas and repairs overwritten cells and #REF! errors.", url="https://www.patreon.com/DmitryZhuk/posts/sheet-doctor-for-176690591", img="assets/products/4615485293.webp"),
  # hobby
- dict(cat="hobby", id=4622334386, title="Mahjong Teacher & Club Kit", price="$59.99", desc="American mahjong lesson plans, class slides, club and league spreadsheet, instructor workbook."),
- dict(cat="hobby", id=4622465150, title="American Mahjong Player Academy", price="$39.99", desc="Learn American mahjong: beginner workbook, practice drills and cheat sheet. Printable."),
+ dict(cat="hobby", title="Mahjong Teacher & Club Kit", price="$59.99", desc="American mahjong lesson plans, class slides, club and league spreadsheet, instructor workbook.", url="https://www.patreon.com/DmitryZhuk/posts/jade-table-club-176690470", img="assets/products/4622334386.webp"),
+ dict(cat="hobby", title="American Mahjong Player Academy", price="$39.99", desc="Learn American mahjong: beginner workbook, practice drills and cheat sheet. Printable.", url="https://www.patreon.com/DmitryZhuk/posts/jade-table-176690508", img="assets/products/4622465150.webp"),
  # holiday
- dict(cat="holiday", id=4603973045, title="Christmas Budget & Gift List 2026", price="$4", desc="Gift list with budget per person, holiday spending by category and a dashboard. Sheets and Excel."),
- dict(cat="holiday", id=4607125622, title="Christmas Planner Bundle 2026", price="$12", desc="Budget, gift list, dinner planner, Secret Santa and New Year reset spreadsheets in one bundle."),
- dict(cat="holiday", id=4607094884, title="Secret Santa Generator with Exclusions", price="$4", desc="Private name draw in Google Sheets with exclusions and wish lists, no emails needed."),
- dict(cat="holiday", id=4607125058, title="Christmas Dinner Planner", price="$6", desc="Holiday menu, guest list, grocery list and a cooking timeline worked back from serving time."),
- dict(cat="holiday", id=4607441866, title="Christmas Cookie Exchange Planner", price="$3.99", desc="Cookie swap sign-up sheet, baking plan, recipe cards, labels and gift tags. Printable + Sheets."),
- dict(cat="holiday", id=4615643781, title="Office Christmas Party Games", price="$7.99", desc="Office Christmas quiz with answers, holiday trivia and bingo. TV / Zoom slides and printables."),
- dict(cat="holiday", id=4615480047, title="Christmas Trivia & Bingo for Adults", price="$7.99", desc="Adult Christmas trivia quiz with answers and bingo for a holiday party night. Printable."),
- dict(cat="holiday", id=4615478485, title="Christmas Quiz & Bingo for Kids", price="$7.99", desc="Family Christmas quiz and bingo for ages 4-6, 7-9 and 10-12. Phone, TV and printable."),
- dict(cat="holiday", id=4615378417, title="Hogmanay Party Games", price="$6.99", desc="Scottish New Year's Eve quiz with answers, bingo and a Scots word game. Printable."),
- dict(cat="holiday", id=4615476511, title="Burns Night Party Games", price="$6.99", desc="Burns Supper quiz with answers, bingo and a Scots word game. Letter and A4."),
- # free (real links, not Etsy)
+ dict(cat="holiday", title="Christmas Budget & Gift List 2026", price="$4", desc="Gift list with budget per person, holiday spending by category and a dashboard. Sheets and Excel.", url="https://www.patreon.com/DmitryZhuk/posts/christmas-budget-173352149", img="assets/products/4603973045.webp"),
+ dict(cat="holiday", title="Christmas Planner Bundle 2026", price="$5.99", desc="Budget, gift list, dinner planner, Secret Santa and New Year reset spreadsheets in one bundle.", url="https://www.patreon.com/DmitryZhuk/posts/holiday-planner-176690073", img="assets/products/4607125622.webp"),
+ dict(cat="holiday", title="Secret Santa Generator with Exclusions", price="$3.00", desc="Private name draw in Google Sheets with exclusions and wish lists, no emails needed.", url="https://www.patreon.com/DmitryZhuk/posts/secret-santa-176690209", img="assets/products/4607094884.webp"),
+ dict(cat="holiday", title="Christmas Dinner Planner", price="$3.99", desc="Holiday menu, guest list, grocery list and a cooking timeline worked back from serving time.", url="https://www.patreon.com/DmitryZhuk/posts/christmas-dinner-176690036", img="assets/products/4607125058.webp"),
+ dict(cat="holiday", title="Christmas Cookie Exchange Planner", price="$3.00", desc="Cookie swap sign-up sheet, baking plan, recipe cards, labels and gift tags. Printable + Sheets.", url="https://www.patreon.com/DmitryZhuk/posts/christmas-cookie-176690177", img="assets/products/4607441866.webp"),
+ dict(cat="holiday", title="Office Christmas Party Games", price="$3.99", desc="Office Christmas quiz with answers, holiday trivia and bingo. TV / Zoom slides and printables.", url="https://www.patreon.com/DmitryZhuk/posts/office-christmas-176690249", img="assets/products/4615643781.webp"),
+ dict(cat="holiday", title="Christmas Trivia & Bingo for Adults", price="$7.99", desc="Adult Christmas trivia quiz with answers and bingo for a holiday party night. Printable.", url="https://www.patreon.com/DmitryZhuk/posts/christmas-party-175105464", img="assets/products/4615480047.webp"),
+ dict(cat="holiday", title="Christmas Quiz & Bingo for Kids", price="$7.99", desc="Family Christmas quiz and bingo for ages 4-6, 7-9 and 10-12. Phone, TV and printable.", url="https://www.patreon.com/DmitryZhuk/posts/christmas-family-175104712", img="assets/products/4615478485.webp"),
+ dict(cat="holiday", title="Hogmanay Party Games", price="$6.99", desc="Scottish New Year's Eve quiz with answers, bingo and a Scots word game. Printable.", url="https://www.patreon.com/DmitryZhuk/posts/hogmanay-party-175104641", img="assets/products/4615378417.webp"),
+ dict(cat="holiday", title="Burns Night Party Games", price="$6.99", desc="Burns Supper quiz with answers, bingo and a Scots word game. Letter and A4.", url="https://www.patreon.com/DmitryZhuk/posts/burns-night-tv-175104541", img="assets/products/4615476511.webp"),
+ # free (Notion / GitHub)
  dict(cat="free", t="p11.t", d="p11.d", free=True, cta="prod.get", img="assets/goal-planner-2027-lite.webp", url="https://viridian-question-22d.notion.site/2027-Goal-Life-Planner-Lite-40418c614944812e8d68c49b3f754ff6"),
  dict(cat="free", t="p6.t", d="p6.d", free=True, cta="prod.github", img="assets/ai-skills.webp", url="https://github.com/aiskillsdrop/ai-skills-for-business"),
 ]
-for p in P:
-    if "id" in p:
-        p["url"] = L + str(p.pop("id")); p["img"] = "assets/products/" + p["url"].rsplit("/", 1)[1] + ".webp"; p["etsyOnly"] = True

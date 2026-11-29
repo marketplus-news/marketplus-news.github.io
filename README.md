@@ -46,7 +46,7 @@ Not investment advice.
 - `404.html` is translated via `app.js` (`nf.*` keys).
 
 ## Portal layout (v5)
-- Sections: `/news/`, `/analysis/` (+ explainer articles), `/markets/`, `/planners/` (Etsy shop + product cards), `/about/`; home keeps all its blocks and adds "Latest articles" and "Sections".
+- Sections: `/news/`, `/analysis/` (+ explainer articles), `/markets/`, `/planners/` (Patreon shop + product cards), `/about/`; home keeps all its blocks and adds "Latest articles" and "Sections".
 - `tools/site_build.py` builds the section pages and articles (bodies in `tools/site_src/analysis/`), adds the home blocks, applies the shared header/footer (`tools/layout.py`) to every page, injects extra UI translations (`tools/site_src/i18n_extra.json`) into `app.js` and adds new URLs to `sitemap.xml`. Idempotent; run `python3 tools/site_build.py` after `tools/guides_src/build.py`.
 - `assets/site.css` / `assets/site.js`: premium dark/gold layer, mobile menu, scroll reveal (IntersectionObserver; only below-the-fold elements are hidden, nothing hidden without JS), hero gold/teal canvas particles (pause off-screen), reading progress; all motion off with `prefers-reduced-motion`.
 - Fonts: Inter and Playfair Display, self-hosted in `assets/fonts/` (SIL Open Font License), no third-party requests.
